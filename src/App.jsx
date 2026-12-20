@@ -63,6 +63,7 @@ export default function App() {
           ))}
         </nav>
         <span className="tagline">JSON, no nonsense.</span>
+        <span className="made-by" title="This app was written by Claude, an AI model by Anthropic">Made by Claude</span>
       </header>
 
       <main className="main">

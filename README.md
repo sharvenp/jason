@@ -63,3 +63,7 @@ src/
     diff.js               key-aware structural diff
 public/favicon.svg        the logo
 ```
+
+## Disclaimer
+
+This project was made by [Claude](https://claude.ai), an AI model by Anthropic. That includes the code, styling, logo and this README. Review it before you rely on it.

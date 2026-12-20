@@ -42,6 +42,10 @@ code { font-family: var(--mono); }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .wordmark { font-weight: 700; font-size: 28px; letter-spacing: -1.5px; }
 .tagline { margin-left: auto; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; }
+.made-by {
+  padding: 3px 10px; border: var(--border); background: var(--violet);
+  font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+}
 .tabs { display: flex; gap: 10px; }
 .tab-btn {
   padding: 7px 18px;
@@ -240,6 +244,7 @@ code { font-family: var(--mono); }
   .app { height: auto; min-height: 100%; }
   .header { flex-wrap: wrap; gap: 12px; padding: 12px 14px; }
   .tagline { display: none; }
+  .made-by { margin-left: auto; }
   .main { padding: 14px; }
   .workspace.split, .schema-grid, .compare-editors { grid-template-columns: 1fr; height: auto; }
   .workspace .panel, .schema-grid .panel, .compare-editors .panel { height: 60vh; }
