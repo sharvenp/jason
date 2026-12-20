@@ -3,7 +3,6 @@ import Editor from './Editor.jsx';
 import { parse, preview, stringify } from '../lib/json.js';
 import { diff, canonical } from '../lib/diff.js';
 import { usePersisted } from '../lib/util.js';
-import { SAMPLE_A, SAMPLE_B } from '../lib/samples.js';
 
 const KINDS = {
   added: { label: 'Added', sym: '+', cls: 'k-added' },
@@ -13,8 +12,8 @@ const KINDS = {
 };
 
 export default function CompareTab({ doc, indent, notify }) {
-  const [a, setA] = usePersisted('jason.cmpA', JSON.stringify(SAMPLE_A, null, 2));
-  const [b, setB] = usePersisted('jason.cmpB', JSON.stringify(SAMPLE_B, null, 2));
+  const [a, setA] = usePersisted('jason.cmpA', '');
+  const [b, setB] = usePersisted('jason.cmpB', '');
   const [arrays, setArrays] = usePersisted('jason.cmpArrays', 'key');
   const [idKey, setIdKey] = usePersisted('jason.cmpIdKey', '');
   const [ignoreCase, setIgnoreCase] = usePersisted('jason.cmpCase', false);
@@ -102,8 +101,14 @@ export default function CompareTab({ doc, indent, notify }) {
         <div className="panel-body scroll">
           {!pa.ok || !pb.ok ? (
             <div className="empty">
-              {!pa.ok && <p><b>A:</b> {pa.error}</p>}
-              {!pb.ok && <p><b>B:</b> {pb.error}</p>}
+              {pa.empty && pb.empty ? (
+                'Paste JSON into A and B (or use Editor → A / B) to compare.'
+              ) : (
+                <>
+                  {!pa.ok && <p><b>A:</b> {pa.empty ? 'waiting for JSON…' : pa.error}</p>}
+                  {!pb.ok && <p><b>B:</b> {pb.empty ? 'waiting for JSON…' : pb.error}</p>}
+                </>
+              )}
             </div>
           ) : changes.length === 0 ? (
             <div className="identical">

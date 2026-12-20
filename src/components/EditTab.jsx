@@ -3,7 +3,6 @@ import Editor from './Editor.jsx';
 import Tree from './Tree.jsx';
 import { stringify, sortKeysDeep, stats, formatBytes } from '../lib/json.js';
 import { copyText, download, pickFile } from '../lib/util.js';
-import { SAMPLE } from '../lib/samples.js';
 
 export default function EditTab({ doc, setDoc, parsed, notify, indent, setIndent }) {
   const [showTree, setShowTree] = useState(true);
@@ -42,7 +41,6 @@ export default function EditTab({ doc, setDoc, parsed, notify, indent, setIndent
             const f = await pickFile();
             if (f) { setDoc(f.text); notify(`Loaded ${f.name}`); }
           }}>Open</button>
-          <button className="btn" onClick={() => setDoc(JSON.stringify(SAMPLE, null, 2))}>Sample</button>
           <button className="btn" onClick={async () => (await copyText(doc)) ? notify('Copied to clipboard') : notify('Copy failed', 'error')}>Copy</button>
           <button className="btn" onClick={() => download(doc, 'data.json')}>Save</button>
           <button className="btn" onClick={() => setDoc('')}>Clear</button>

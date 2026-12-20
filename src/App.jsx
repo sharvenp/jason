@@ -5,7 +5,6 @@ import SchemaTab from './components/SchemaTab.jsx';
 import CompareTab from './components/CompareTab.jsx';
 import { parse } from './lib/json.js';
 import { usePersisted } from './lib/util.js';
-import { SAMPLE } from './lib/samples.js';
 
 const TABS = [
   { id: 'edit', label: 'Edit' },
@@ -20,7 +19,7 @@ const tabFromHash = () => {
 
 export default function App() {
   const [tab, setTabState] = useState(tabFromHash);
-  const [doc, setDoc] = usePersisted('jason.doc', JSON.stringify(SAMPLE, null, 2));
+  const [doc, setDoc] = usePersisted('jason.doc', '');
   const [indent, setIndent] = usePersisted('jason.indent', '2');
   const [toast, setToast] = useState(null);
   const timer = useRef();
